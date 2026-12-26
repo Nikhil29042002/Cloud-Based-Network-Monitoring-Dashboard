@@ -1,0 +1,10 @@
+-c requirements.lock
+fastapi>=0.115,<0.120
+uvicorn[standard]
+SQLAlchemy>=2,<2.1
+psycopg[binary]
+alembic
+argon2-cffi
+PyJWT
+python-dotenv
+pydantic[email]>=2

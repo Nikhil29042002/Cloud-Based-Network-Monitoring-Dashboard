@@ -1,0 +1,1 @@
+module.exports={root:true,parser:'@typescript-eslint/parser',plugins:['@typescript-eslint'],env:{browser:true,es2022:true},rules:{'@typescript-eslint/no-unused-vars':'error','no-debugger':'error'},overrides:[{files:['*.tsx','*.ts']}]}

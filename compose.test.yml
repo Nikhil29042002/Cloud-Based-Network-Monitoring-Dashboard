@@ -1,0 +1,23 @@
+services:
+  pgtest:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: pulse_test
+      POSTGRES_HOST_AUTH_METHOD: trust
+    tmpfs: [/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD","pg_isready","-U","postgres"]
+      interval: 2s
+      retries: 20
+  test:
+    build:
+      context: backend
+      dockerfile: Dockerfile.test
+    depends_on:
+      pgtest:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres@pgtest/pulse_test
+      ORIGIN: http://localhost:3000
+    volumes: ["./backend:/app"]
+    command: sh -c "alembic upgrade head && pytest -q --cov=app --cov-report=term-missing --cov-report=xml --cov-fail-under=80"
